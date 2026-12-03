@@ -19,6 +19,7 @@ const CURATED_SINGLE_ROUTES = new Set([
   "/how-we-work",
   "/selected-work",
   "/faqs",
+  "/design",
 ]);
 
 const HOMEPAGE_NAVBAR_CSS = `
