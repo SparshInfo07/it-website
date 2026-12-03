@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 const DESIGN_HOSTS = new Set(["design.sparshit.com", "design.localhost"]);
 const MAIN_HOSTS = new Set(["www.sparshit.com", "sparshit.com"]);
 
-const MAIN_ORIGIN = "https://sparshit.com";
+const MAIN_ORIGIN = "https://www.sparshit.com"; // canonical main host (apex 308s to www)
 const DESIGN_ORIGIN = "https://design.sparshit.com";
 
 export function proxy(request: NextRequest) {
