@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import type { CoreServicePageData, CoreServiceSummary } from "@/data/coreServices";
 import { OFFERING_ICONS, StrokeIcon } from "./designIcons";
 
@@ -59,14 +58,6 @@ export default function AppTabsSection({ service, detail }: Props) {
             <h2 className="dz-h2" style={{ marginTop: 18, fontSize: "clamp(34px, 4.2vw, 56px)" }}>
               {service.tagline}
             </h2>
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            <Link className="dz-btn dz-btn-light" href={service.href}>
-              Explore {service.shortTitle} →
-            </Link>
-            <Link className="dz-btn dz-btn-primary" href={detail.hero.ctaHref}>
-              {detail.hero.ctaText}
-            </Link>
           </div>
         </div>
 

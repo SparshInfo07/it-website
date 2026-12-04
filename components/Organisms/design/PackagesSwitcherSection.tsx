@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { CHECK_PATH, StrokeIcon } from "./designIcons";
 
 const PACKAGES = [
@@ -111,9 +110,6 @@ export default function PackagesSwitcherSection() {
                   </li>
                 ))}
               </ul>
-              <Link className="dz-btn dz-btn-primary" href={current.href} style={{ marginTop: 32, minHeight: 52, padding: "0 28px", fontSize: 15 }}>
-                View Package Details →
-              </Link>
             </div>
           </div>
         </div>

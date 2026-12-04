@@ -4,12 +4,11 @@ import type { NextRequest } from "next/server";
 const DESIGN_HOSTS = new Set(["design.sparshit.com", "design.localhost"]);
 const MAIN_HOSTS = new Set(["www.sparshit.com", "sparshit.com"]);
 
-const MAIN_ORIGIN = "https://www.sparshit.com"; // canonical main host (apex 308s to www)
 const DESIGN_ORIGIN = "https://design.sparshit.com";
 
 export function proxy(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
-  const { pathname, search } = request.nextUrl;
+  const { pathname } = request.nextUrl;
 
   if (DESIGN_HOSTS.has(host)) {
     // Leave Next.js internals (e.g. dev overlay endpoints) alone
@@ -24,24 +23,14 @@ export function proxy(request: NextRequest) {
       return NextResponse.rewrite(url);
     }
 
-    // Avoid a duplicate URL: design.sparshit.com/design -> design.sparshit.com/
-    if (pathname === "/design" || pathname === "/design/") {
-      const url = request.nextUrl.clone();
-      url.pathname = "/";
-      return NextResponse.redirect(url, 308);
-    }
-
-    // Every other page lives on the main site.
-    // Not done for design.localhost: Next.js treats every loopback host as
-    // "localhost" and turns a redirect to http://localhost:3000 into a relative
-    // Location, which would send the browser back to design.localhost in a loop.
-    if (host === "design.localhost") {
-      return NextResponse.next();
-    }
-    return NextResponse.redirect(new URL(`${pathname}${search}`, MAIN_ORIGIN), 308);
+    // Keep design.sparshit.com strictly a single page: redirect any other path back to /
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+    url.search = "";
+    return NextResponse.redirect(url, 308);
   }
 
-  // Keep canonical subdomain URL when someone visits sparshit.com/design
+  // Keep canonical subdomain URL when someone visits www.sparshit.com/design
   if (MAIN_HOSTS.has(host) && (pathname === "/design" || pathname === "/design/")) {
     return NextResponse.redirect(new URL("/", DESIGN_ORIGIN), 308);
   }

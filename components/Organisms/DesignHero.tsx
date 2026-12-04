@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 
 const SR_WORDS = ["WHAT'S NEXT", "AI AGENTS", "WEBSITES", "MOBILE APPS", "UI/UX"];
@@ -378,14 +377,6 @@ export default function DesignHero() {
                 Thoughtful UI/UX. Apps and websites that perform. AI that does real work. One studio
                 from first sketch to launch.
               </p>
-              <div className="sr-acts">
-                <Link className="sr-btn white" href="/contact-us">
-                  Start your project
-                </Link>
-                <a className="sr-btn ghost" href="#ui-ux">
-                  Explore our services
-                </a>
-              </div>
             </div>
             <ol className="sr-idx" data-entrance="">
               {SR_WORDS.map((word, idx) => (

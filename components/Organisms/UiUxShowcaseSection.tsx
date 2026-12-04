@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { CoreServicePageData, CoreServiceSummary } from "@/data/coreServices";
@@ -201,21 +200,6 @@ export default function UiUxShowcaseSection({ service, detail }: UiUxShowcaseSec
             <p data-uiux-head="" className="mt-3 text-base leading-relaxed text-[#5c6c84]">
               {detail.hero.subtitle}
             </p>
-          </div>
-
-          <div data-uiux-head="" className="flex shrink-0 flex-wrap gap-3">
-            <Link
-              href={service.href}
-              className="inline-flex items-center justify-center rounded-full border border-[#13223a]/15 bg-white px-6 py-3 text-sm font-bold text-[#13223a] transition hover:border-[#315dff] hover:text-[#315dff]"
-            >
-              Explore {service.shortTitle} →
-            </Link>
-            <Link
-              href={detail.hero.ctaHref}
-              className="inline-flex items-center justify-center rounded-full bg-[#315dff] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_24px_rgba(49,93,255,0.28)] transition hover:-translate-y-0.5 hover:bg-[#254edb]"
-            >
-              {detail.hero.ctaText}
-            </Link>
           </div>
         </div>
 

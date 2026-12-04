@@ -24,27 +24,29 @@ const SERVICE_SECTIONS: Record<CoreServiceId, ServiceSection> = {
 
 export default function DesignPage() {
   return (
-    <div className="dz-page min-h-screen">
-      {/* 01 · Hero */}
-      <DesignHeroPoster />
+      <div className="dz-page min-h-screen">
+        {/* 01 · Hero */}
+        <DesignHeroPoster />
 
-      {/* 02–05 · Core services */}
-      {CORE_SERVICES.map((service) => {
-        const Section = SERVICE_SECTIONS[service.id];
-        return <Section key={service.id} service={service} detail={CORE_SERVICE_PAGES[service.id]} />;
-      })}
+          {/* 02–05 · Core services */ }
+          {
+            CORE_SERVICES.map((service) => {
+              const Section = SERVICE_SECTIONS[service.id];
+              return <Section key={service.id} service={service} detail={CORE_SERVICE_PAGES[service.id]} />;
+            })
+          }
 
-      {/* 06 · Packages */}
-      <PackagesSwitcherSection />
+              {/* 06 · Packages */}
+              <PackagesSwitcherSection />
 
-      {/* 07 · Industries */}
-      <IndustriesBentoSection />
+          {/* 07 · Industries */ }
+          <IndustriesBentoSection />
 
-      {/* 08 · How we work */}
-      <ProcessOrbitSection />
+              {/* 08 · How we work */}
+              <ProcessOrbitSection />
 
-      {/* 09 · Final CTA */}
-      <CtaFloatingSection />
+          {/* 09 · Closing banner */ }
+          <CtaFloatingSection />
     </div>
-  );
+      );
 }

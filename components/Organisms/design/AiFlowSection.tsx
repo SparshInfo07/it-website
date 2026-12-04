@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import type { CoreServicePageData, CoreServiceSummary } from "@/data/coreServices";
 
 interface Props {
@@ -27,14 +26,6 @@ export default function AiFlowSection({ service, detail }: Props) {
               {service.number} — {detail.offerings.badge}
             </p>
             <h2 className="dz-h2" style={{ fontSize: "clamp(34px, 4vw, 54px)" }}>{service.tagline}</h2>
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            <Link className="dz-btn dz-btn-primary" href={detail.hero.ctaHref}>
-              {detail.hero.ctaText}
-            </Link>
-            <Link className="dz-btn dz-btn-ghost" href={service.href}>
-              Explore {service.shortTitle} →
-            </Link>
           </div>
         </div>
 

@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import type { CoreServicePageData, CoreServiceSummary } from "@/data/coreServices";
 import { OFFERING_ICONS, StrokeIcon } from "./designIcons";
 
@@ -31,14 +30,6 @@ export default function UiUxRailSection({ service, detail }: Props) {
             From early research and user flows to polished screens and a design system your
             developers can build from.
           </p>
-        </div>
-        <div className="dz-in" style={{ display: "flex", flexWrap: "wrap", gap: 12, animationDelay: "0.15s" }}>
-          <Link className="dz-btn dz-btn-dark" href={detail.hero.ctaHref}>
-            {detail.hero.ctaText}
-          </Link>
-          <Link className="dz-btn dz-btn-light" href={service.href}>
-            Explore {service.shortTitle} →
-          </Link>
         </div>
       </div>
       <div className="dz-rail dz-in" style={{ animationDelay: "0.3s" }}>
