@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { CHECK_PATH, StrokeIcon } from "./designIcons";
+import { titleCase } from "./titleCase";
 
 const PACKAGES = [
   {
@@ -106,7 +107,7 @@ export default function PackagesSwitcherSection() {
                     <span style={{ flex: "none", width: 26, height: 26, borderRadius: "50%", background: "#315dff", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <StrokeIcon d={CHECK_PATH} size={13} strokeWidth={3.5} />
                     </span>
-                    {h}
+                    {titleCase(h)}
                   </li>
                 ))}
               </ul>

@@ -1,6 +1,7 @@
 import React from "react";
 import type { CoreServicePageData, CoreServiceSummary } from "@/data/coreServices";
 import { OFFERING_ICONS, StrokeIcon } from "./designIcons";
+import { titleCase } from "./titleCase";
 
 interface Props {
   service: CoreServiceSummary;
@@ -24,7 +25,7 @@ export default function UiUxRailSection({ service, detail }: Props) {
             {service.number} — {detail.offerings.badge}
           </p>
           <h2 className="dz-rail-h2">
-            Interfaces people understand <span style={{ color: "#315dff" }}>at first glance.</span>
+            Interfaces People Understand <span style={{ color: "#315dff" }}>at First Glance.</span>
           </h2>
           <p style={{ margin: "20px 0 0", maxWidth: 580, fontSize: 17, lineHeight: 1.7, color: "#5c6c84" }}>
             From early research and user flows to polished screens and a design system your
@@ -45,9 +46,9 @@ export default function UiUxRailSection({ service, detail }: Props) {
                 </div>
               </div>
               <div style={{ padding: "24px 26px 30px" }}>
-                <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "#315dff" }}>{it.subtitle}</p>
+                <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "#315dff" }}>{titleCase(it.subtitle)}</p>
                 <h3 style={{ margin: "8px 0 0", fontSize: 21, fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.2 }}>
-                  {it.title}
+                  {titleCase(it.title)}
                 </h3>
                 <p style={{ margin: "10px 0 0", fontSize: 14, lineHeight: 1.65, color: "#5c6c84" }}>{it.description}</p>
               </div>

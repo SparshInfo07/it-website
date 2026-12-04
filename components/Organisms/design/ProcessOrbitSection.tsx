@@ -57,7 +57,7 @@ export default function ProcessOrbitSection() {
             <span className="dz-orb-comet" />
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
               <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.2em", color: "#93abff" }}>EVERY 2 WEEKS</span>
-              <span style={{ marginTop: 6, fontSize: 26, fontWeight: 800, letterSpacing: "-0.02em" }}>A working demo</span>
+              <span style={{ marginTop: 6, fontSize: 26, fontWeight: 800, letterSpacing: "-0.02em" }}>A Working Demo</span>
             </div>
             {STEPS.map((s, i) => (
               <div key={s.n} className={`dz-orb-node dz-orb-n${i + 1}`}>

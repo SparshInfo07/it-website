@@ -1,5 +1,6 @@
 import React from "react";
 import type { CoreServicePageData, CoreServiceSummary } from "@/data/coreServices";
+import { titleCase } from "./titleCase";
 
 interface Props {
   service: CoreServiceSummary;
@@ -43,7 +44,7 @@ export default function WebsiteTourSection({ service, detail }: Props) {
             <p className="dz-eyebrow">
               {service.number} — {detail.offerings.badge}
             </p>
-            <h2 className="dz-h2" style={{ fontSize: "clamp(34px, 4.4vw, 58px)" }}>{service.tagline}</h2>
+            <h2 className="dz-h2" style={{ fontSize: "clamp(34px, 4.4vw, 58px)" }}>{titleCase(service.tagline)}</h2>
           </div>
         </div>
 
@@ -53,8 +54,8 @@ export default function WebsiteTourSection({ service, detail }: Props) {
               <li key={it.id} className="dz-tour-lab">
                 <b>{num(i)}</b>
                 <span>
-                  <span style={{ display: "block", fontSize: 16, fontWeight: 800 }}>{it.title}</span>
-                  <span style={{ display: "block", fontSize: 13, fontWeight: 600, opacity: 0.8 }}>{it.subtitle}</span>
+                  <span style={{ display: "block", fontSize: 16, fontWeight: 800 }}>{titleCase(it.title)}</span>
+                  <span style={{ display: "block", fontSize: 13, fontWeight: 600, opacity: 0.8 }}>{titleCase(it.subtitle)}</span>
                 </span>
               </li>
             ))}
@@ -87,7 +88,7 @@ export default function WebsiteTourSection({ service, detail }: Props) {
                     <span className="dz-sk" style={{ height: 120 }} />
                     <span className="dz-sk" style={{ height: 120 }} />
                   </div>
-                  <div className="dz-tour-toast" style={{ background: "#25d366" }}>WhatsApp us</div>
+                  <div className="dz-tour-toast" style={{ background: "#25d366" }}>WhatsApp Us</div>
                 </div>
                 {/* 2 · Catalogue */}
                 <div className="dz-tour-pg">
@@ -101,7 +102,7 @@ export default function WebsiteTourSection({ service, detail }: Props) {
                       <span key={i} className="dz-sk" style={{ height: 130 }} />
                     ))}
                   </div>
-                  <div className="dz-tour-toast" style={{ background: "#0c1730" }}>Request bulk quote</div>
+                  <div className="dz-tour-toast" style={{ background: "#0c1730" }}>Request Bulk Quote</div>
                 </div>
                 {/* 3 · Store */}
                 <div className="dz-tour-pg" style={{ display: "flex", gap: 20 }}>
@@ -110,8 +111,8 @@ export default function WebsiteTourSection({ service, detail }: Props) {
                     <span className="dz-sk" style={{ width: "80%", height: 18, background: "#13223a" }} />
                     <span className="dz-sk" style={{ width: "40%", height: 14 }} />
                     <span className="dz-sk" style={{ height: 60 }} />
-                    <span style={{ height: 48, borderRadius: 12, background: "#315dff", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 800 }}>Add to cart</span>
-                    <span style={{ height: 48, borderRadius: 12, border: "1px solid #c9d5ff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, color: "#315dff" }}>Secure checkout</span>
+                    <span style={{ height: 48, borderRadius: 12, background: "#315dff", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 800 }}>Add to Cart</span>
+                    <span style={{ height: 48, borderRadius: 12, border: "1px solid #c9d5ff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, color: "#315dff" }}>Secure Checkout</span>
                   </div>
                 </div>
                 {/* 4 · CMS */}
@@ -124,7 +125,7 @@ export default function WebsiteTourSection({ service, detail }: Props) {
                   </div>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: 15, fontWeight: 800 }}>Edit page</span>
+                      <span style={{ fontSize: 15, fontWeight: 800 }}>Edit Page</span>
                       <span className="dz-tour-pill" style={{ background: "#315dff", color: "#fff" }}>Publish</span>
                     </div>
                     <span className="dz-sk" style={{ height: 40 }} />
@@ -139,7 +140,7 @@ export default function WebsiteTourSection({ service, detail }: Props) {
                     <Gauge label="SEO" />
                     <Gauge label="Vitals" />
                   </div>
-                  <span style={{ fontSize: 15, fontWeight: 800 }}>Search-ready and fast on every device</span>
+                  <span style={{ fontSize: 15, fontWeight: 800 }}>Search-Ready and Fast on Every Device</span>
                 </div>
                 {/* 6 · Redesign */}
                 <div className="dz-tour-pg" style={{ display: "flex", gap: 16 }}>
@@ -155,7 +156,7 @@ export default function WebsiteTourSection({ service, detail }: Props) {
                     <span style={{ height: 12, borderRadius: 6, background: "#fff" }} />
                     <span style={{ height: 12, width: "70%", borderRadius: 6, background: "rgba(255,255,255,.6)" }} />
                     <span style={{ marginTop: "auto", padding: "8px 12px", borderRadius: 999, background: "#fff", color: "#315dff", fontSize: 12, fontWeight: 800, alignSelf: "flex-start" }}>
-                      Rankings kept
+                      Rankings Kept
                     </span>
                   </div>
                 </div>

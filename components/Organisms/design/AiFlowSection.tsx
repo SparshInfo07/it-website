@@ -1,13 +1,14 @@
 import React from "react";
 import type { CoreServicePageData, CoreServiceSummary } from "@/data/coreServices";
+import { titleCase } from "./titleCase";
 
 interface Props {
   service: CoreServiceSummary;
   detail: CoreServicePageData;
 }
 
-const INPUTS = ["Website chat", "WhatsApp", "Invoices & PDFs", "Your documents"];
-const OUTPUTS = ["Answer sent", "Quote drafted", "CRM updated", "Dashboard insight"];
+const INPUTS = ["Website Chat", "WhatsApp", "Invoices & PDFs", "Your Documents"];
+const OUTPUTS = ["Answer Sent", "Quote Drafted", "CRM Updated", "Dashboard Insight"];
 const ROWS = [70, 170, 270, 370];
 
 const inPath = (y: number) => `M190 ${y} C ${y === 70 || y === 370 ? 340 : 330} ${y}, ${y === 70 || y === 370 ? 360 : 380} 220, 460 220`;
@@ -25,7 +26,7 @@ export default function AiFlowSection({ service, detail }: Props) {
             <p className="dz-eyebrow">
               {service.number} — {detail.offerings.badge}
             </p>
-            <h2 className="dz-h2" style={{ fontSize: "clamp(34px, 4vw, 54px)" }}>{service.tagline}</h2>
+            <h2 className="dz-h2" style={{ fontSize: "clamp(34px, 4vw, 54px)" }}>{titleCase(service.tagline)}</h2>
           </div>
         </div>
 
@@ -113,7 +114,7 @@ export default function AiFlowSection({ service, detail }: Props) {
         <div className="dz-flow-grid">
           {items.map((it) => (
             <div key={it.id} className="dz-flow-cell">
-              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>{it.title}</h3>
+              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>{titleCase(it.title)}</h3>
               <p style={{ margin: "6px 0 0", fontSize: 13, lineHeight: 1.55, color: "rgba(201,213,255,.78)" }}>{it.description}</p>
             </div>
           ))}

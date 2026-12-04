@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
-import Script from "next/script";
 import Navbar from "@/components/Organisms/Navbar/Navbar";
 import ScrollToTop from "@/components/Atoms/ScrollToTop";
+import ChatWidget from "@/components/Atoms/ChatWidget";
 import ContextProvider from "@/providers/ContextProvider";
 import "./globals.css";
 
@@ -41,12 +41,8 @@ export default function RootLayout({
             {children}
           </main>
         </ContextProvider>
-        {/* Myntics chat widget, loaded on every page after the page becomes interactive. */}
-        <Script
-          id="myntics-chat"
-          src="https://chat.myntics.com/api/v1/embed/wk_f4ef1c5d6c5539c5d7f20c82c8e92acf.js"
-          strategy="afterInteractive"
-        />
+        {/* Myntics chat widget — every page except the design page. */}
+        <ChatWidget />
       </body>
     </html>
   );

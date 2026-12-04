@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { CoreServicePageData, CoreServiceSummary } from "@/data/coreServices";
 import { OFFERING_ICONS, StrokeIcon } from "./designIcons";
+import { titleCase } from "./titleCase";
 
 interface Props {
   service: CoreServiceSummary;
@@ -56,7 +57,7 @@ export default function AppTabsSection({ service, detail }: Props) {
               <span className="dz-eyebrow">{detail.offerings.badge}</span>
             </div>
             <h2 className="dz-h2" style={{ marginTop: 18, fontSize: "clamp(34px, 4.2vw, 56px)" }}>
-              {service.tagline}
+              {titleCase(service.tagline)}
             </h2>
           </div>
         </div>
@@ -82,7 +83,7 @@ export default function AppTabsSection({ service, detail }: Props) {
                 }}
               >
                 <span className="dz-tab-n">{num(i)}</span>
-                <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: "-0.01em" }}>{it.title}</span>
+                <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: "-0.01em" }}>{titleCase(it.title)}</span>
                 <span className="dz-tab-prog" aria-hidden="true">
                   <i />
                 </span>
@@ -106,8 +107,8 @@ export default function AppTabsSection({ service, detail }: Props) {
                 <span className="dz-tab-big">{num(active)}</span>
               </div>
               <div>
-                <p style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "#315dff" }}>{current.subtitle}</p>
-                <h3 style={{ margin: "8px 0 0", fontSize: 30, fontWeight: 800, letterSpacing: "-0.03em" }}>{current.title}</h3>
+                <p style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "#315dff" }}>{titleCase(current.subtitle)}</p>
+                <h3 style={{ margin: "8px 0 0", fontSize: 30, fontWeight: 800, letterSpacing: "-0.03em" }}>{titleCase(current.title)}</h3>
                 <p style={{ margin: "12px 0 0", maxWidth: 620, fontSize: 17, lineHeight: 1.7, color: "#5c6c84" }}>
                   {current.description}
                 </p>

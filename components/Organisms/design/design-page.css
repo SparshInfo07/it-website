@@ -115,15 +115,40 @@
 .dz-sp-cols i {
   border-left: 1px solid rgba(10, 19, 48, 0.06);
 }
+.dz-sp-logo {
+  position: absolute;
+  z-index: 3;
+  left: 40px;
+  top: 32px;
+  display: block;
+  line-height: 0;
+}
+.dz-sp-logo img {
+  display: block;
+  width: auto;
+  height: 46px;
+}
+@media (max-width: 640px) {
+  .dz-sp-logo {
+    left: 20px;
+    top: 24px;
+  }
+  .dz-sp-logo img {
+    height: 36px;
+  }
+}
 .dz-sp-body {
   position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  /* Label row + headline stay together and sit centred in the free space;
+     the intro/services row stays at the bottom. */
+  justify-content: flex-start;
   padding: 112px 40px 40px;
 }
 .dz-sp-meta {
+  margin-top: auto;
   display: flex;
   justify-content: space-between;
   gap: 20px;
@@ -134,7 +159,7 @@
   text-transform: uppercase;
 }
 .dz-sp-big {
-  margin: 40px 0 0;
+  margin: 22px 0 0;
   font-size: clamp(52px, 9.2vw, 140px);
   font-weight: 800;
   letter-spacing: -0.065em;
@@ -178,76 +203,168 @@
   4%, 20% { transform: none; }
   24%, 100% { transform: translateY(-105%); }
 }
-.dz-sp-circle {
+/* Service blocks — a 2×2 Swiss-style composition on the right.
+   Sized from both width and height so it never reaches the bottom row. */
+.dz-sp-art {
   position: absolute;
-  right: -90px;
-  top: 70px;
-  width: 460px;
-  height: 460px;
-  border-radius: 50%;
-  background: #315dff;
-  transform: translateX(120%);
-  animation: dz-sp-in-r 1.2s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, dz-sp-pulse 8s 1.5s ease-in-out infinite;
-}
-@keyframes dz-sp-in-r {
-  to { transform: none; }
-}
-@keyframes dz-sp-pulse {
-  50% { transform: scale(1.04); }
-}
-.dz-sp-square {
-  position: absolute;
-  right: 300px;
-  top: 500px;
-  width: 150px;
-  height: 150px;
-  background: #0a1330;
-  transform: scale(0);
-  animation: dz-sp-pop 0.8s 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) forwards, dz-sp-spin 24s 1.5s linear infinite;
-}
-@keyframes dz-sp-pop {
-  to { transform: scale(1); }
-}
-@keyframes dz-sp-spin {
-  from { transform: rotate(0); }
-  to { transform: rotate(360deg); }
-}
-.dz-sp-quarter {
-  position: absolute;
-  right: 120px;
-  top: 560px;
-  width: 190px;
-  height: 190px;
-  border-radius: 0 0 0 190px;
-  background: #93abff;
-  transform: scaleY(0);
-  transform-origin: top;
-  animation: dz-sp-drop 0.9s 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-@keyframes dz-sp-drop {
-  to { transform: none; }
-}
-.dz-sp-lines {
-  position: absolute;
+  z-index: 1;
   right: 40px;
-  top: 120px;
-  width: 120px;
+  top: 50%;
+  height: min(34vw, 540px, calc(100% - 380px));
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  pointer-events: none;
+}
+.dz-sp-tile {
+  --on: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e4eaff;
+  color: #315dff;
+  opacity: 0;
+  transform: scale(0.85);
+  animation: dz-sp-tile-in 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) forwards, dz-sp-tile-on 12.5s infinite both;
+}
+.dz-sp-tile.is-ux { border-radius: 6px 6px 6px 50%; animation-delay: 0.4s, 10s; }
+.dz-sp-tile.is-app { animation-delay: 0.5s, 7.5s; }
+.dz-sp-tile.is-web { animation-delay: 0.6s, 5s; }
+.dz-sp-tile.is-ai { border-radius: 50% 6px 6px 6px; animation-delay: 0.7s, 2.5s; }
+@keyframes dz-sp-tile-in {
+  to { opacity: 1; transform: none; }
+}
+/* Active window matches the headline word (shown 4%–20% of each 12.5s cycle). */
+@keyframes dz-sp-tile-on {
+  0%, 2% { background: #e4eaff; color: #315dff; }
+  5%, 19% { background: #315dff; color: #ffffff; }
+  23%, 100% { background: #e4eaff; color: #315dff; }
+}
+.dz-sp-tag {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: 0.85;
+}
+.dz-sp-tile.is-ai .dz-sp-tag {
+  left: auto;
+  right: 14px;
+}
+/* 01 · UI/UX — quarter circle + square (a little composition) */
+.dz-sp-g-quarter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 100% 0 0 0;
+  background: currentColor;
+  opacity: 0.9;
+  transform-origin: bottom right;
+  animation: dz-sp-breathe 6s ease-in-out infinite;
+}
+.dz-sp-g-dot {
+  position: absolute;
+  left: 22%;
+  top: 36%;
+  width: 16%;
+  aspect-ratio: 1;
+  background: #0a1330;
+  animation: dz-sp-orbit 6s ease-in-out infinite;
+}
+@keyframes dz-sp-breathe {
+  50% { transform: scale(0.88); }
+}
+@keyframes dz-sp-orbit {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(40%, -20%) rotate(90deg); }
+}
+/* 02 · Apps — phone outline with a pulsing dot */
+.dz-sp-g-phone {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 34%;
+  height: 62%;
+  border: 4px solid currentColor;
+  border-radius: 18px;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  animation: dz-sp-tilt 5s ease-in-out infinite;
+}
+.dz-sp-g-phone i {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  width: 22%;
+  aspect-ratio: 1;
+  margin-left: -11%;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dz-sp-pulse-dot 1.6s ease-in-out infinite;
+}
+@keyframes dz-sp-tilt {
+  50% { transform: translate(-50%, -54%) rotate(6deg); }
+}
+@keyframes dz-sp-pulse-dot {
+  50% { transform: scale(0.6); opacity: 0.5; }
+}
+/* 03 · Web — stacked layout bars that rebuild */
+.dz-sp-g-bars {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 34%;
+  bottom: 16%;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
+  justify-content: space-between;
 }
-.dz-sp-lines i {
+.dz-sp-g-bars i {
   display: block;
-  width: 100%;
-  height: 6px;
-  background: #0a1330;
-  transform: scaleX(0);
-  transform-origin: right;
-  animation: dz-sp-line 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  height: 22%;
+  background: currentColor;
+  transform-origin: left;
+  animation: dz-sp-build 4s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 }
-@keyframes dz-sp-line {
-  to { transform: none; }
+.dz-sp-g-bars i:nth-child(2) { width: 72%; animation-delay: 0.2s; }
+.dz-sp-g-bars i:nth-child(3) { width: 44%; animation-delay: 0.4s; }
+@keyframes dz-sp-build {
+  0% { transform: scaleX(0); }
+  25%, 80% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+/* 04 · AI — 3×3 dot network that pulses */
+.dz-sp-g-grid {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 30%;
+  bottom: 14%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  place-items: center;
+}
+.dz-sp-g-grid i {
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dz-sp-node 2.4s ease-in-out infinite;
+}
+.dz-sp-g-grid i:nth-child(2), .dz-sp-g-grid i:nth-child(4) { animation-delay: 0.3s; }
+.dz-sp-g-grid i:nth-child(3), .dz-sp-g-grid i:nth-child(5), .dz-sp-g-grid i:nth-child(7) { animation-delay: 0.6s; }
+.dz-sp-g-grid i:nth-child(6), .dz-sp-g-grid i:nth-child(8) { animation-delay: 0.9s; }
+.dz-sp-g-grid i:nth-child(9) { animation-delay: 1.2s; }
+@keyframes dz-sp-node {
+  0%, 100% { transform: scale(0.55); opacity: 0.45; }
+  50% { transform: scale(1); opacity: 1; }
 }
 .dz-sp-badge {
   position: absolute;
@@ -284,7 +401,8 @@
   to { opacity: 1; }
 }
 .dz-sp-foot {
-  margin-top: 48px;
+  margin-top: auto;
+  padding-top: 56px;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 20px;
@@ -357,10 +475,7 @@
   color: #315dff;
 }
 @media (max-width: 1100px) {
-  .dz-sp-circle,
-  .dz-sp-square,
-  .dz-sp-quarter,
-  .dz-sp-lines,
+  .dz-sp-art,
   .dz-sp-badge {
     display: none;
   }
@@ -1383,10 +1498,8 @@
     opacity: 1;
     transform: none;
   }
-  .dz-sp-circle,
-  .dz-sp-square,
-  .dz-sp-quarter,
-  .dz-sp-lines i {
+  .dz-sp-tile {
+    opacity: 1;
     transform: none;
   }
   .dz-sp-w:first-child,

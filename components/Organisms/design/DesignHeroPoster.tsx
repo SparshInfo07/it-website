@@ -1,6 +1,7 @@
 import React from "react";
+import Link from "next/link";
 
-const WORDS = ["What’s next.", "AI agents.", "Websites.", "Mobile apps.", "UI/UX."];
+const WORDS = ["What’s Next.", "AI Agents.", "Websites.", "Mobile Apps.", "UI/UX."];
 
 const SERVICES = [
   { n: "01", label: "UI/UX Design", href: "#ui-ux" },
@@ -19,18 +20,46 @@ export default function DesignHeroPoster() {
         ))}
       </div>
 
-      <div className="dz-sp-circle" aria-hidden="true" />
-      <div className="dz-sp-quarter" aria-hidden="true" />
-      <div className="dz-sp-square" aria-hidden="true" />
-      <div className="dz-sp-lines" aria-hidden="true">
-        <i style={{ animationDelay: "1s" }} />
-        <i style={{ animationDelay: "1.1s", width: "70%" }} />
-        <i style={{ animationDelay: "1.2s", width: "40%" }} />
+      {/* Shapes live in their own box so they scale with the screen and never reach the service links. */}
+      {/* Service blocks: one geometric tile per service; each lights up while its word is in the headline. */}
+      <div className="dz-sp-art" aria-hidden="true">
+        <div className="dz-sp-tile is-ux">
+          <span className="dz-sp-tag">01 UI/UX</span>
+          <span className="dz-sp-g-quarter" />
+          <span className="dz-sp-g-dot" />
+        </div>
+        <div className="dz-sp-tile is-app">
+          <span className="dz-sp-tag">02 Apps</span>
+          <span className="dz-sp-g-phone">
+            <i />
+          </span>
+        </div>
+        <div className="dz-sp-tile is-web">
+          <span className="dz-sp-tag">03 Web</span>
+          <span className="dz-sp-g-bars">
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
+        <div className="dz-sp-tile is-ai">
+          <span className="dz-sp-tag">04 AI</span>
+          <span className="dz-sp-g-grid">
+            {Array.from({ length: 9 }).map((_, i) => (
+              <i key={i} />
+            ))}
+          </span>
+        </div>
       </div>
+
+      <Link className="dz-sp-logo dz-sp-in" href="/" aria-label="Sparsh IT — home">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG logo, no optimisation needed */}
+        <img src="/sparshlogo_full.svg" alt="Sparsh IT" width={150} height={50} />
+      </Link>
 
       <div className="dz-sp-body">
         <div className="dz-sp-meta dz-sp-in">
-          <span>Independent digital product studio</span>
+          <span>Independent Digital Product Studio</span>
           <span style={{ color: "#315dff" }}>UI/UX · Apps · Web · AI</span>
         </div>
 
